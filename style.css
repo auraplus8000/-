@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg,
+    #8ec5e3 0%,
+    #a3d0e8 30%,
+    #b8daf0 60%,
+    #c8e4f5 80%,
+    #d4eaf8 100%
+  );
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 하단 물결 배경 */
+.bg-waves {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── 앱 바 ── */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: transparent;
+}
+
+.app-bar-menu {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.app-bar-menu span {
+  display: block;
+  height: 2px;
+  width: 22px;
+  border-radius: 2px;
+  background: #1a2a3a;
+}
+
+.app-bar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a2a3a;
+  letter-spacing: 0.5px;
+}
+
+.app-bar-bell {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.app-bar-bell svg {
+  width: 26px;
+  height: 26px;
+  fill: #1a2a3a;
+}
+
+.bell-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  background: #e53935;
+  border-radius: 50%;
+}
+
+/* ── 메인 콘텐츠 ── */
+.main-content {
+  flex: 1;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: 8px 24px 0;
+}
+
+/* ── 신분증 카드 ── */
+.id-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow:
+    0 8px 40px rgba(80, 140, 200, 0.25),
+    0 2px 8px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.id-card.empty {
+  padding: 48px 28px;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.empty-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(74,158,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon svg {
+  width: 36px;
+  height: 36px;
+  fill: rgba(74,158,255,0.5);
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2a3a4a;
+  text-align: center;
+}
+
+.empty-desc {
+  font-size: 13px;
+  color: #7a8a9a;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.empty-btn {
+  margin-top: 8px;
+  background: linear-gradient(135deg, #4a9eff, #1a6fcc);
+  color: white;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(74,158,255,0.35);
+}
+
+/* 카드 제목 */
+.card-title-kr {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a2030;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.card-title-en {
+  font-size: 13px;
+  color: #8a9aaa;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+/* 사진 */
+.card-photo-wrap {
+  width: 180px;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f0f2f5;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  flex-shrink: 0;
+}
+
+.card-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.card-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card-photo-placeholder svg {
+  width: 52px;
+  height: 52px;
+  fill: #c8ccd8;
+}
+
+.card-photo-placeholder span {
+  font-size: 12px;
+  color: #b0b4c4;
+}
+
+/* 이름 */
+.card-name {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1a2030;
+  letter-spacing: 10px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* 생년월일 */
+.card-birth {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.card-birth-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7a8a9a;
+}
+
+.card-birth-divider {
+  width: 1.5px;
+  height: 14px;
+  background: #bcc8d4;
+  flex-shrink: 0;
+}
+
+.card-birth-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a2030;
+  letter-spacing: 0.5px;
+}
+
+/* 발급기관 + 도장 */
+.card-issuer {
+  display: flex;
+  align-items: center;
+  position: relative; /* 자식 요소(도장)의 겹침을 제어하기 위함 */
+}
+
+.card-issuer-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a2030;
+  position: relative;
+  z-index: 1;
+}
+
+.stamp {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  transform: rotate(-8deg); /* 조금 더 기울여서 자연스럽게 */
+  filter: drop-shadow(0.5px 0.5px 1px rgba(190, 46, 34, 0.2));
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  margin-left: -35px; /* 글자와 더 많이 겹치도록 왼쪽으로 당김 */
+  position: relative;
+  z-index: 2;
+  pointer-events: none; /* 클릭 시 텍스트 선택 방해 금지 */
+}
+
+/* ── 하단 버튼 바 ── */
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(200, 220, 240, 0.6);
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 10px 0;
+  transition: opacity 0.15s;
+}
+
+.bottom-btn:active {
+  opacity: 0.5;
+}
+
+.bottom-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke: #3a7ac8;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-btn-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2a5a9a;
+}
+
+.bottom-divider {
+  width: 1px;
+  height: 32px;
+  background: #d0dae8;
+  flex-shrink: 0;
+}

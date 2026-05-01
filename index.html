@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>모바일 신분증</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 하단 물결 배경 -->
+<div class="bg-waves">
+  <svg viewBox="0 0 390 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+    <path d="M0 140 C60 100, 130 75, 200 95 C270 115, 330 85, 390 65 L390 260 L0 260 Z" fill="rgba(224,190,155,0.45)"/>
+    <path d="M0 170 C50 145, 120 125, 195 140 C265 155, 330 130, 390 112 L390 260 L0 260 Z" fill="rgba(235,210,180,0.55)"/>
+    <path d="M0 200 C70 178, 140 165, 210 180 C275 193, 340 174, 390 158 L390 260 L0 260 Z" fill="rgba(242,225,200,0.70)"/>
+    <rect x="0" y="225" width="390" height="35" fill="rgba(242,228,208,0.85)"/>
+  </svg>
+</div>
+
+<!-- 앱 바 -->
+<div class="app-bar">
+  <div class="app-bar-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="app-bar-title">모바일 신분증</div>
+  <div class="app-bar-bell">
+    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+    <div class="bell-dot"></div>
+  </div>
+</div>
+
+<!-- 신분증 영역 -->
+<div class="main-content">
+  <div id="id-card-area" style="width:100%;max-width:400px;"></div>
+</div>
+
+<!-- 하단 버튼 -->
+<div class="bottom-bar">
+  <div class="bottom-btn" onclick="showMyQR()">
+    <svg viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="4.5" y="4.5" width="4" height="4" rx="0.3" fill="#3a7ac8" stroke="none"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="15.5" y="4.5" width="4" height="4" rx="0.3" fill="#3a7ac8" stroke="none"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="4.5" y="15.5" width="4" height="4" rx="0.3" fill="#3a7ac8" stroke="none"/>
+      <line x1="14" y1="14" x2="14" y2="14.01"/>
+      <line x1="14" y1="17" x2="14" y2="21"/>
+      <line x1="17" y1="14" x2="21" y2="14"/>
+      <line x1="21" y1="17" x2="21" y2="21"/>
+      <line x1="17" y1="21" x2="17" y2="17"/>
+      <line x1="17" y1="17" x2="21" y2="17"/>
+    </svg>
+    <span class="bottom-btn-label">나의 QR</span>
+  </div>
+  <div class="bottom-divider"></div>
+  <div class="bottom-btn" onclick="showQRScan()">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 7V5a2 2 0 012-2h2"/>
+      <path d="M17 3h2a2 2 0 012 2v2"/>
+      <path d="M21 17v2a2 2 0 01-2 2h-2"/>
+      <path d="M7 21H5a2 2 0 01-2-2v-2"/>
+      <line x1="7" y1="12" x2="17" y2="12"/>
+    </svg>
+    <span class="bottom-btn-label">QR 촬영</span>
+  </div>
+</div>
+
+<!-- QR 모달 -->
+<div id="qr-modal" style="
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6);
+  z-index:1000; align-items:center; justify-content:center;
+">
+  <div style="background:white;border-radius:24px;padding:32px 28px;width:290px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div style="font-size:16px;font-weight:700;color:#1a2030;margin-bottom:6px;">나의 QR</div>
+    <div style="font-size:12px;color:#8a9aaa;margin-bottom:20px;">QR 코드로 신분을 확인하세요</div>
+    <div id="qr-display" style="display:flex;justify-content:center;margin-bottom:16px;"></div>
+    <div style="font-size:11px;color:#aab0c0;">유효시간 3분 · 1회용</div>
+    <button onclick="document.getElementById('qr-modal').style.display='none'"
+      style="margin-top:20px;width:100%;padding:12px;background:#1a5fc8;color:white;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">
+      닫기
+    </button>
+  </div>
+</div>
+
+<script src="qrcode.min.js"></script>
+<script>
+  function esc(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function birthFromRR(rr) {
+    const parts = rr.split('-');
+    if (!parts[0] || parts[0].length !== 6) return '';
+    const yy = parseInt(parts[0].slice(0,2));
+    const mm = parts[0].slice(2,4);
+    const dd = parts[0].slice(4,6);
+    const g  = parts[1] ? parseInt(parts[1].charAt(0)) : 1;
+    const year = (g === 3 || g === 4) ? 2000 + yy : 1900 + yy;
+    return `${year}.${mm}.${dd}`;
+  }
+
+  const data = JSON.parse(localStorage.getItem('pass_id_data') || 'null');
+  const area = document.getElementById('id-card-area');
+
+  if (!data) {
+    area.innerHTML = `
+      <div class="id-card empty">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 2.5h3v1h-3v-1zm0 2h3v1h-3v-1zm-7-1.5c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4 7H4v-.75c0-1.25 2.67-2 4-2s4 .75 4 2V14zm5 0h-4v-1h4v1zm0-2h-4v-1h4v1z"/></svg>
+        </div>
+        <div class="empty-title">등록된 신분증이 없습니다</div>
+        <div class="empty-desc">관리자 페이지에서<br>개인정보와 사진을 등록해주세요</div>
+        <a href="admin.html" class="empty-btn">관리자 페이지로 이동</a>
+      </div>`;
+  } else {
+    const birth = birthFromRR(data.residentNumber || '');
+
+    const photoHtml = data.photo
+      ? `<img src="${esc(data.photo)}" alt="증명사진">`
+      : `<div class="card-photo-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f0f2f5;color:#adb5bd;font-size:12px;">
+          <span>사진 없음</span>
+        </div>`;
+
+    const stampSvg = `
+      <svg class="stamp" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="ink-spread" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+        <g filter="url(#ink-spread)" style="opacity:0.95">
+          <rect x="6" y="6" width="88" height="88" rx="2" fill="none" stroke="#be2e22" stroke-width="7" />
+          <rect x="15" y="15" width="70" height="70" rx="1" fill="none" stroke="#be2e22" stroke-width="1.5" />
+          <text x="50" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#be2e22" font-family="Gungsuh, serif">대전광</text>
+          <text x="50" y="61" text-anchor="middle" font-size="22" font-weight="900" fill="#be2e22" font-family="Gungsuh, serif">역시서</text>
+          <text x="50" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="#be2e22" font-family="Gungsuh, serif">구청장</text>
+        </g>
+      </svg>`;
+
+    area.innerHTML = `
+      <div class="id-card">
+        <div class="card-title-kr">${esc(data.cardTitle || '자동차운전면허증')}</div>
+        <div class="card-title-en">${esc(data.cardTitleEn || "Driver's License")}</div>
+        <div class="card-photo-wrap">${photoHtml}</div>
+        <div class="card-name">${esc(data.name || '-')}</div>
+        <div class="card-birth">
+          <span class="card-birth-label">생년월일</span>
+          <div class="card-birth-divider"></div>
+          <span class="card-birth-value">${esc(birth || '-')}</span>
+        </div>
+        <div class="card-issuer">
+          <span class="card-issuer-text">${esc(data.issuer || '대전광역시 서구청장')}</span>
+          ${stampSvg}
+        </div>
+      </div>`;
+  }
+
+  function showMyQR() {
+    if (!data) { alert('등록된 신분증이 없습니다.'); return; }
+    const modal = document.getElementById('qr-modal');
+    modal.style.display = 'flex';
+    const container = document.getElementById('qr-display');
+    container.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(container, {
+        text: JSON.stringify({ name: data.name, rr: data.residentNumber, ts: Date.now() }),
+        width: 180, height: 180,
+        colorDark: '#1a2030', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.L
+      });
+    }
+  }
+
+  function showQRScan() {
+    alert('QR 촬영 기능은 실제 기기 카메라가 필요합니다.');
+  }
+
+  document.getElementById('qr-modal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+</script>
+</body>
+</html>
